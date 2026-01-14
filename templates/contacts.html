@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты | NeoDrive Автошкола</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .contacts-section {
+            min-height: 100vh;
+            padding: 80px 20px 60px;
+        }
+
+        .contacts-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .contacts-header h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .contacts-header p {
+            font-size: 20px;
+            color: rgba(240, 245, 240, 0.8);
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .contact-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 217, 70, 0.2);
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 25px;
+        }
+
+        .contact-card h3 {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .contact-card p {
+            color: rgba(240, 245, 240, 0.8);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .contact-card a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .contact-card a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .map-container {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 60px;
+            overflow: hidden;
+        }
+
+        .map-container h2 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(0, 217, 70, 0.1), rgba(0, 160, 48, 0.1));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: var(--primary);
+            opacity: 0.6;
+        }
+
+        .working-hours {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .working-hours h2 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .hours-item {
+            padding: 20px;
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            background: rgba(0, 217, 70, 0.05);
+            text-align: center;
+        }
+
+        .hours-day {
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .hours-time {
+            color: rgba(240, 245, 240, 0.8);
+        }
+
+        .social-section {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .social-section h3 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(0, 217, 70, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 28px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--glass-border);
+        }
+
+        .social-icon:hover {
+            background: rgba(0, 217, 70, 0.2);
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .contacts-header h1 {
+                font-size: 36px;
+            }
+
+            .contact-card {
+                padding: 30px;
+            }
+
+            .map-placeholder {
+                height: 300px;
+                font-size: 40px;
+            }
+
+            .hours-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="container">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="logo-text">NeoDrive</div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="/enrollment">Обучение</a></li>
+                    <li><a href="/#categories">Категории</a></li>
+                    <li><a href="/#tickets">Билеты</a></li>
+                    <li><a href="/contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            
+            <a href="/" style="text-decoration: none; color: var(--primary); font-weight: 600;">← На главную</a>
+        </div>
+    </header>
+
+    <section class="contacts-section container">
+        <div class="contacts-header">
+            <h1>Свяжитесь с нами</h1>
+            <p>Мы здесь, чтобы помочь вам начать обучение вождению</p>
+        </div>
+
+        <div class="contacts-grid">
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Адрес</h3>
+                <p>г. Москва, ул. Будущего, д. 15<br>Главный офис и автодром</p>
+                <a href="https://maps.google.com" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> Открыть в картах
+                </a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3>Телефон</h3>
+                <p>Позвоните нам для консультации</p>
+                <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Электронная почта</h3>
+                <p>Отправьте нам сообщение</p>
+                <a href="mailto:info@neodrive.ru">info@neodrive.ru</a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Часы работы</h3>
+                <p>Пн-Пт: 9:00 - 21:00<br>Сб-Вс: 10:00 - 18:00</p>
+                <a href="#hours">Подробнее</a>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <h2>Расположение</h2>
+            <div class="map-placeholder">
+                <div style="position:relative;overflow:hidden;"><a href="https://yandex.ru/maps/48/orenburg/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:0px;">Оренбург</a><a href="https://yandex.ru/maps/48/orenburg/house/ulitsa_8_marta_40k14/YUwYdwdlTEEEQFtrfXt3eHprZg==/?indoorLevel=1&ll=55.107597%2C51.769427&utm_medium=mapframe&utm_source=maps&z=17.16" style="color:#eee;font-size:12px;position:absolute;top:14px;">Улица 8 Марта, 40к14 — Яндекс Карты</a><iframe src="https://yandex.ru/map-widget/v1/?indoorLevel=1&ll=55.107597%2C51.769427&mode=whatshere&whatshere%5Bpoint%5D=55.105351%2C51.769699&whatshere%5Bzoom%5D=17&z=17.16" width="560" height="400" frameborder="1" allowfullscreen="true" style="position:relative;"></iframe></div>
+            </div>
+        </div>
+
+        <div class="working-hours" id="hours">
+            <h2>Полное расписание</h2>
+            <div class="hours-grid">
+                <div class="hours-item">
+                    <div class="hours-day">Понедельник</div>
+                    <div class="hours-time">9:00 - 21:00</div>
+                </div>
+                <div class="hours-item">
+                    <div class="hours-day">Вторник</div>
+                    <div class="hours-time">9:00 - 21:00</div>
+                </div>
+                <div class="hours-item">
+                    <div class="hours-day">Среда</div>
+                    <div class="hours-time">9:00 - 21:00</div>
+                </div>
+                <div class="hours-item">
+                    <div class="hours-day">Четверг</div>
+                    <div class="hours-time">9:00 - 21:00</div>
+                </div>
+                <div class="hours-item">
+                    <div class="hours-day">Пятница</div>
+                    <div class="hours-time">9:00 - 21:00</div>
+                </div>
+                <div class="hours-item">
+                    <div class="hours-day">Суббота</div>
+                    <div class="hours-time">10:00 - 18:00</div>
+                </div>
+                <div class="hours-item">
+                    <div class="hours-day">Воскресенье</div>
+                    <div class="hours-time">10:00 - 18:00</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="social-section">
+            <h3>Следите за нами в соцсетях</h3>
+            <div class="social-links">
+                <a href="https://vk.com" class="social-icon" title="ВКонтакте">
+                    <i class="fab fa-vk"></i>
+                </a>
+                <a href="https://t.me" class="social-icon" title="Telegram">
+                    <i class="fab fa-telegram"></i>
+                </a>
+                <a href="https://youtube.com" class="social-icon" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://instagram.com" class="social-icon" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3 class="footer-title">NeoDrive</h3>
+                <p>Самая современная автошкола с применением футуристичных технологий обучения.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fab fa-vk"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3 class="footer-title">Контакты</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>г. Москва, ул. Будущего, д. 15</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (999) 123-45-67</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@neodrive.ru</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2024 NeoDrive. Все права защищены. Автошкола будущего.
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

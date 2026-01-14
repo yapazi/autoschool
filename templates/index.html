@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoDrive | Футуристичная автошкола</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Floating background elements with emojis -->
+    <div class="floating-emoji emoji-1">🚗</div>
+    <div class="floating-emoji emoji-2">🚙</div>
+    <div class="floating-emoji emoji-3">🏎️</div>
+    <div class="floating-emoji emoji-4">🚙</div>
+    <div class="floating-emoji emoji-5">🚙</div>
+    <div class="floating-emoji emoji-6">🏎️</div>
+    <div class="floating-emoji emoji-7">🚗</div>
+    <div class="floating-emoji emoji-8">🚙</div>
+    <div class="floating-emoji emoji-9">🚗</div>
+    <div class="floating-emoji emoji-10">🚙</div>
+   
+    
+    <!-- Header -->
+    <header class="container">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="logo-text">NeoDrive</div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="/enrollment">Обучение</a></li>
+                    <li><a href="#categories">Категории</a></li>
+                    <li><a href="tickets">Билеты</a></li>
+                    <li><a href="/contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            
+            <button class="cta-button">Записаться онлайн</button>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Автошкола будущего уже здесь</h1>
+                <p class="hero-subtitle">Обучаем вождению с использованием VR-технологий, нейросетевых тренажеров и искусственного интеллекта. Получите права любой категории в самой современной автошколе страны.</p>
+                <button class="cta-button">Начать обучение</button>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">98%</div>
+                        <div class="stat-label">Сдача с первого раза</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">15 дней</div>
+                        <div class="stat-label">Самое быстрое обучение</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">5000+</div>
+                        <div class="stat-label">Выпускников</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="slider-container">
+                    <div class="slider-wrapper">
+                        <div class="slider-track">
+                            <div class="slide">
+    <img src="{{ url_for('static', filename='css/images/car1.jpg') }}" alt="Автомобиль 1" style="width: 100%; height: 100%; object-fit: cover;">
+</div>
+                            <div class="slide">
+    <img src="{{ url_for('static', filename='css/images/car2.png') }}" alt="Автомобиль 2" style="width: 100%; height: 100%; object-fit: cover;">
+</div>
+                            <div class="slide">
+    <img src="{{ url_for('static', filename='css/images/car3.jpg') }}" alt="Автомобиль 3" style="width: 100%; height: 100%; object-fit: cover;">
+</div>
+                        </div>
+                    </div>
+                    <button class="slider-btn slider-btn-prev" onclick="prevSlide()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="slider-btn slider-btn-next" onclick="nextSlide()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <div class="slider-dots">
+                        <div class="dot active" onclick="goToSlide(0)"></div>
+                        <div class="dot" onclick="goToSlide(1)"></div>
+                        <div class="dot" onclick="goToSlide(2)"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Categories Section -->
+    <section class="categories container" id="categories">
+        <h2 class="section-title">Категории прав</h2>
+        <div class="categories-grid">
+            <div class="category-card liquid-glass-effect">
+                <div class="category-icon">
+                    <i class="fas fa-motorcycle"></i>
+                </div>
+                <h3 class="category-title">Категория A</h3>
+                <p class="category-description">Мотоциклы с объемом двигателя более 125 см³. Обучение на современных электрических мотоциклах.</p>
+                <div class="category-price">от 25 000 ₽</div>
+            </div>
+            
+            <div class="category-card liquid-glass-effect">
+                <div class="category-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <h3 class="category-title">Категория B</h3>
+                <p class="category-description">Легковые автомобили массой до 3.5 тонн. Обучение на электромобилях с автопилотом.</p>
+                <div class="category-price">от 35 000 ₽</div>
+            </div>
+            
+            <div class="category-card liquid-glass-effect">
+                <div class="category-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3 class="category-title">Категория C</h3>
+                <p class="category-description">Грузовые автомобили массой более 3.5 тонн. Обучение на автономных грузовиках.</p>
+                <div class="category-price">от 45 000 ₽</div>
+            </div>
+            
+            <div class="category-card liquid-glass-effect">
+                <div class="category-icon">
+                    <i class="fas fa-bus"></i>
+                </div>
+                <h3 class="category-title">Категория D</h3>
+                <p class="category-description">Автобусы для перевозки пассажиров. Обучение на умных автобусах с системой AI-помощника.</p>
+                <div class="category-price">от 55 000 ₽</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section container">
+        <div class="cta-content">
+            <h2>Готовы начать обучение?</h2>
+            <p>Присоединяйтесь к тысячам успешных водителей, которые прошли обучение в NeoDrive</p>
+            <div class="cta-buttons">
+                <button class="cta-button" onclick="window.location.href='/enrollment'">Записаться на обучение</button>
+                <button class="cta-button-secondary" onclick="window.location.href='/tickets'">Решить билеты</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3 class="footer-title">NeoDrive</h3>
+                <p>Самая современная автошкола с применением футуристичных технологий обучения. Готовим водителей будущего уже сегодня.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fab fa-vk"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3 class="footer-title">Категории</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Категория A (мотоциклы)</a></li>
+                    <li><a href="#">Категория B (легковые авто)</a></li>
+                    <li><a href="#">Категория C (грузовики)</a></li>
+                    <li><a href="#">Категория D (автобусы)</a></li>
+                    <li><a href="#">Категория BE (прицепы)</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3 class="footer-title">Контакты</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>г. Москва, ул. Будущего, д. 15</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (999) 123-45-67</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@neodrive.ru</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Пн-Пт: 9:00 - 21:00, Сб-Вс: 10:00 - 18:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2023 NeoDrive. Все права защищены. Автошкола будущего.
+        </div>
+    </footer>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

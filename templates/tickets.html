@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Билеты ПДД | NeoDrive Автошкола</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .tickets-page-header {
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .tickets-page-header h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .tickets-page-header p {
+            font-size: 18px;
+            color: rgba(240, 245, 240, 0.8);
+            margin-bottom: 30px;
+        }
+
+        .tickets-main-section {
+            padding: 60px 0;
+            min-height: 100vh;
+        }
+
+        .tickets-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .tickets-list {
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 15px;
+        }
+
+        .tickets-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .tickets-list::-webkit-scrollbar-track {
+            background: rgba(0, 217, 70, 0.05);
+            border-radius: 10px;
+        }
+
+        .tickets-list::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .ticket-card {
+            padding: 25px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .ticket-card:hover {
+            transform: translateX(10px);
+            background: rgba(0, 217, 70, 0.05);
+        }
+
+        .ticket-card.active {
+            background: rgba(0, 217, 70, 0.1);
+            border-color: var(--primary);
+        }
+
+        .ticket-info h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .ticket-info p {
+            color: rgba(240, 245, 240, 0.7);
+            font-size: 14px;
+        }
+
+        .ticket-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .ticket-preview {
+            padding: 40px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .ticket-question {
+            font-size: 22px;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            color: var(--light);
+        }
+
+        .ticket-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .ticket-option {
+            padding: 18px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 217, 70, 0.05);
+            color: var(--light);
+            text-align: left;
+        }
+
+        .ticket-option:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .ticket-option.correct {
+            background: rgba(0, 255, 136, 0.15);
+            border-color: #00ff88;
+            color: #00ff88;
+        }
+
+        .ticket-option.incorrect {
+            background: rgba(255, 0, 85, 0.15);
+            border-color: #ff0055;
+            color: #ff0055;
+        }
+
+        .ticket-option.disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .option-label {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: rgba(0, 217, 70, 0.2);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 15px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .ticket-option.correct .option-label {
+            background: rgba(0, 255, 136, 0.3);
+            color: #00ff88;
+        }
+
+        .ticket-option.incorrect .option-label {
+            background: rgba(255, 0, 85, 0.3);
+            color: #ff0055;
+        }
+
+        .ticket-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .action-button {
+            background: rgba(0, 217, 70, 0.1);
+            border: 1px solid rgba(0, 217, 70, 0.3);
+            color: var(--primary);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-button:hover:not(:disabled) {
+            background: rgba(0, 217, 70, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .action-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .action-button.primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+        }
+
+        .action-button.primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 217, 70, 0.3);
+        }
+
+        .question-counter {
+            text-align: center;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 1100px) {
+            .tickets-container {
+                grid-template-columns: 1fr;
+            }
+
+            .ticket-preview {
+                position: relative;
+                top: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .tickets-page-header h1 {
+                font-size: 36px;
+            }
+
+            .tickets-list {
+                max-height: 300px;
+            }
+
+            .ticket-preview {
+                padding: 30px;
+            }
+
+            .ticket-question {
+                font-size: 18px;
+            }
+
+            .action-button {
+                flex: 1;
+                min-width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="container">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="logo-text">NeoDrive</div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="/enrollment">Обучение</a></li>
+                    <li><a href="/#categories">Категории</a></li>
+                    <li><a href="/tickets">Билеты</a></li>
+                    <li><a href="/contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            
+            <button class="cta-button">Записаться онлайн</button>
+        </div>
+    </header>
+
+    <section class="tickets-page-header container">
+        <h1>Билеты ПДД</h1>
+        <p>Решайте билеты для подготовки к экзамену на водительское удостоверение</p>
+    </section>
+
+    <section class="tickets-main-section container">
+        <div class="tickets-container">
+            <div class="tickets-list">
+                {% for ticket in tickets %}
+                <div class="ticket-card liquid-glass-effect {% if loop.first %}active{% endif %}" data-ticket-id="{{ ticket.id }}">
+                    <div class="ticket-info">
+                        <h3>Билет {{ ticket.ticket_number }}</h3>
+                        <p>{{ ticket.description }}</p>
+                    </div>
+                    <div class="ticket-number">{{ "%02d" | format(ticket.ticket_number) }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <div class="ticket-preview liquid-glass-effect">
+                <div class="question-counter">Вопрос <span id="current-q">1</span> из <span id="total-q">1</span></div>
+                
+                <div class="ticket-question">
+                    Загрузка билета...
+                </div>
+                
+                <div class="ticket-options">
+                    <!-- Заполняется JavaScript -->
+                </div>
+                
+                <div class="ticket-actions">
+                    <button class="action-button" id="prev-btn" onclick="prevQuestion()">
+                        <i class="fas fa-arrow-left"></i> Предыдущий
+                    </button>
+                    <button class="action-button" id="explain-btn" onclick="showExplanation()">
+                        <i class="fas fa-lightbulb"></i> Объяснение
+                    </button>
+                    <button class="action-button primary" id="next-btn" onclick="nextQuestion()">
+                        Следующий <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3 class="footer-title">NeoDrive</h3>
+                <p>Самая современная автошкола с применением футуристичных технологий обучения.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fab fa-vk"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3 class="footer-title">Контакты</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>г. Москва, ул. Будущего, д. 15</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (999) 123-45-67</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@neodrive.ru</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2024 NeoDrive. Все права защищены.
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        // Отдельная логика для страницы билетов
+        let ticketsPage = {
+            currentTicket: null,
+            currentQuestionIndex: 0,
+            allTickets: {},
+            answeredQuestions: {},
+            
+            init: function() {
+                const firstCard = document.querySelector('.ticket-card');
+                if (firstCard) {
+                    const ticketId = firstCard.getAttribute('data-ticket-id');
+                    this.loadTicket(parseInt(ticketId));
+                }
+                
+                document.querySelectorAll('.ticket-card').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        const ticketId = card.getAttribute('data-ticket-id');
+                        document.querySelectorAll('.ticket-card').forEach(c => c.classList.remove('active'));
+                        card.classList.add('active');
+                        this.currentQuestionIndex = 0;
+                        this.loadTicket(parseInt(ticketId));
+                    });
+                });
+            },
+            
+            loadTicket: function(ticketId) {
+                fetch(`/api/ticket/${ticketId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        this.currentTicket = data;
+                        this.allTickets[ticketId] = data;
+                        this.currentQuestionIndex = 0;
+                        this.displayQuestion();
+                    })
+                    .catch(err => console.error('Error loading ticket:', err));
+            },
+            
+            displayQuestion: function() {
+                if (!this.currentTicket || !this.currentTicket.questions.length) {
+                    return;
+                }
+                
+                const question = this.currentTicket.questions[this.currentQuestionIndex];
+                const questionEl = document.querySelector('.ticket-question');
+                const optionsEl = document.querySelector('.ticket-options');
+                
+                // Обновляем счетчик
+                document.getElementById('current-q').textContent = this.currentQuestionIndex + 1;
+                document.getElementById('total-q').textContent = this.currentTicket.questions.length;
+                
+                // Текст вопроса
+                questionEl.textContent = question.question_text || question.text || '';
+                
+                // Очищаем опции
+                optionsEl.innerHTML = '';
+                
+                // Используем уникальный ключ для этого вопроса
+                const qKey = `q_${this.currentTicket.id}_${this.currentQuestionIndex}`;
+                const isAnswered = this.answeredQuestions[qKey];
+                
+                // Добавляем варианты ответов
+                question.options.forEach((option, idx) => {
+                    const optEl = document.createElement('div');
+                    optEl.className = 'ticket-option liquid-glass-effect';
+                    
+                    if (isAnswered) {
+                        optEl.classList.add('disabled');
+                        if (option.is_correct) {
+                            optEl.classList.add('correct');
+                        } else if (this.answeredQuestions[qKey] === idx) {
+                            optEl.classList.add('incorrect');
+                        }
+                    }
+                    
+                    optEl.innerHTML = `<span class="option-label">${String.fromCharCode(65 + idx)}</span>${option.text}`;
+                    optEl.onclick = () => this.selectOption(idx, option);
+                    optionsEl.appendChild(optEl);
+                });
+                
+                // Обновляем кнопки
+                document.getElementById('prev-btn').disabled = this.currentQuestionIndex === 0;
+                document.getElementById('next-btn').disabled = this.currentQuestionIndex === this.currentTicket.questions.length - 1;
+            },
+            
+            selectOption: function(optIdx, option) {
+                const qKey = `q_${this.currentTicket.id}_${this.currentQuestionIndex}`;
+                if (this.answeredQuestions[qKey] !== undefined) {
+                    return; // Уже ответили на этот вопрос
+                }
+                
+                this.answeredQuestions[qKey] = optIdx;
+                
+                // Обновляем отображение
+                const options = document.querySelectorAll('.ticket-option');
+                const question = this.currentTicket.questions[this.currentQuestionIndex];
+                
+                options.forEach((opt, idx) => {
+                    opt.classList.add('disabled');
+                    if (question.options[idx].is_correct) {
+                        opt.classList.add('correct');
+                    } else if (idx === optIdx && !option.is_correct) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+            },
+            
+            nextQuestion: function() {
+                if (this.currentQuestionIndex < this.currentTicket.questions.length - 1) {
+                    this.currentQuestionIndex++;
+                    this.displayQuestion();
+                }
+            },
+            
+            prevQuestion: function() {
+                if (this.currentQuestionIndex > 0) {
+                    this.currentQuestionIndex--;
+                    this.displayQuestion();
+                }
+            },
+            
+            showExplanation: function() {
+                const question = this.currentTicket.questions[this.currentQuestionIndex];
+                const explanation = question.explanation || 'Объяснение недоступно';
+                alert('Объяснение:\n\n' + explanation);
+            }
+        };
+        
+        // Функции для onclick обработчиков
+        function nextQuestion() { ticketsPage.nextQuestion(); }
+        function prevQuestion() { ticketsPage.prevQuestion(); }
+        function showExplanation() { ticketsPage.showExplanation(); }
+        
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            ticketsPage.init();
+        });
+    </script>
+</body>
+</html>

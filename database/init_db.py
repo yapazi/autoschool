@@ -2,7 +2,7 @@ import sqlite3
 import os
 from pathlib import Path
 
-# Путь к БД
+
 DB_PATH = os.path.join(os.path.dirname(__file__), 'auto_school.db')
 
 def init_db():
@@ -10,7 +10,7 @@ def init_db():
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     
-    # Таблица категорий прав
+    
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS categories (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -21,7 +21,7 @@ def init_db():
     )
     ''')
     
-    # Таблица билетов
+    
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS tickets (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -33,7 +33,7 @@ def init_db():
     )
     ''')
     
-    # Таблица вопросов
+    
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS questions (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -46,7 +46,7 @@ def init_db():
     )
     ''')
     
-    # Таблица вариантов ответов
+    
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS options (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -59,7 +59,7 @@ def init_db():
     )
     ''')
     
-    # Таблица результатов пользователей
+    
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS user_results (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -73,7 +73,7 @@ def init_db():
     )
     ''')
     
-    # Таблица записей на обучение
+    
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS enrollments (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -87,9 +87,35 @@ def init_db():
     )
     ''')
     
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS schedule (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        category_id INTEGER NOT NULL,
+        day_of_week TEXT NOT NULL,
+        time_start TEXT NOT NULL,
+        time_end TEXT NOT NULL,
+        instructor_name TEXT,
+        room TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (category_id) REFERENCES categories(id)
+    )
+    ''')
+    
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS reviews (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        author_name TEXT NOT NULL,
+        category_id INTEGER,
+        rating INTEGER NOT NULL,
+        review_text TEXT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (category_id) REFERENCES categories(id)
+    )
+    ''')
+    
     conn.commit()
     
-    # Проверяем, есть ли уже данные
+    
     cursor.execute('SELECT COUNT(*) FROM categories')
     if cursor.fetchone()[0] == 0:
         insert_sample_data(cursor, conn)
@@ -99,7 +125,7 @@ def init_db():
 def insert_sample_data(cursor, conn):
     """Вставляет примеры данных"""
     
-    # Категории
+    
     categories_data = [
         ('A', 'Мотоциклы с объемом двигателя более 125 см³', 25000),
         ('B', 'Легковые автомобили массой до 3.5 тонн', 35000),
@@ -113,11 +139,11 @@ def insert_sample_data(cursor, conn):
     )
     conn.commit()
     
-    # Получаем ID категории B
+    
     cursor.execute("SELECT id FROM categories WHERE name = 'B'")
     category_b_id = cursor.fetchone()[0]
     
-    # Билеты для категории B
+    
     for i in range(1, 6):
         cursor.execute(
             'INSERT INTO tickets (ticket_number, category_id, description) VALUES (?, ?, ?)',
@@ -126,11 +152,11 @@ def insert_sample_data(cursor, conn):
     
     conn.commit()
     
-    # Вопросы и варианты ответов для первого билета
+    
     cursor.execute("SELECT id FROM tickets WHERE ticket_number = 1")
     ticket_1_id = cursor.fetchone()[0]
     
-    # Вопрос 1
+    
     cursor.execute(
         'INSERT INTO questions (ticket_id, question_text, explanation, question_order) VALUES (?, ?, ?, ?)',
         (ticket_1_id, 
@@ -158,7 +184,7 @@ def insert_sample_data(cursor, conn):
     
     conn.commit()
     
-    # Вопрос 2
+    
     cursor.execute(
         'INSERT INTO questions (ticket_id, question_text, explanation, question_order) VALUES (?, ?, ?, ?)',
         (ticket_1_id,
@@ -185,7 +211,7 @@ def insert_sample_data(cursor, conn):
     
     conn.commit()
     
-    # Вопрос 3
+    
     cursor.execute(
         'INSERT INTO questions (ticket_id, question_text, explanation, question_order) VALUES (?, ?, ?, ?)',
         (ticket_1_id,
@@ -212,8 +238,34 @@ def insert_sample_data(cursor, conn):
         )
     
     conn.commit()
-
-if __name__ == '__main__':
-    init_db()
-    print("База данных успешно инициализирована!")
-    print(f"БД расположена в: {DB_PATH}")
+    
+    # Вставляем расписание
+    schedule_data = [
+        (category_b_id, 'Понедельник', '09:00', '11:00', 'Иван Петров', 'Класс 1'),
+        (category_b_id, 'Среда', '15:00', '17:00', 'Мария Сидорова', 'Класс 2'),
+        (category_b_id, 'Пятница', '18:00', '20:00', 'Алексей Иванов', 'Класс 1'),
+    ]
+    
+    for cat_id, day, time_start, time_end, instructor, room in schedule_data:
+        cursor.execute(
+            'INSERT INTO schedule (category_id, day_of_week, time_start, time_end, instructor_name, room) VALUES (?, ?, ?, ?, ?, ?)',
+            (cat_id, day, time_start, time_end, instructor, room)
+        )
+    
+    conn.commit()
+    
+    # Вставляем отзывы
+    reviews_data = [
+        ('Сергей Морозов', category_b_id, 5, 'Отличная школа! Хороший преподаватель, всё понятно объясняет. Спасибо за помощь в получении прав!'),
+        ('Елена Волкова', category_b_id, 5, 'Очень рекомендую. Прошла все тесты с первой попытки. Преподаватель очень внимательный.'),
+        ('Дмитрий Петров', category_b_id, 4, 'Хорошее обучение. Преподаватель знает своё дело. Только расписание немного неудобное.'),
+        ('Анна Сухова', category_b_id, 5, 'Спасибо большое! Быстро и качественно подготовили к экзамену.'),
+    ]
+    
+    for author, cat_id, rating, review_text in reviews_data:
+        cursor.execute(
+            'INSERT INTO reviews (author_name, category_id, rating, review_text) VALUES (?, ?, ?, ?)',
+            (author, cat_id, rating, review_text)
+        )
+    
+    conn.commit()

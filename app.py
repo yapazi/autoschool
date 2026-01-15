@@ -60,6 +60,48 @@ def contacts():
     """Страница контактов"""
     return render_template('contacts.html')
 
+@app.route('/schedule')
+def schedule():
+    """Страница расписания"""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    
+    cursor.execute('''
+        SELECT s.id, s.day_of_week, s.time_start, s.time_end, s.instructor_name, s.room, c.name as category
+        FROM schedule s
+        LEFT JOIN categories c ON s.category_id = c.id
+        ORDER BY CASE WHEN s.day_of_week='Понедельник' THEN 1 
+                      WHEN s.day_of_week='Вторник' THEN 2
+                      WHEN s.day_of_week='Среда' THEN 3
+                      WHEN s.day_of_week='Четверг' THEN 4
+                      WHEN s.day_of_week='Пятница' THEN 5
+                      WHEN s.day_of_week='Суббота' THEN 6
+                      WHEN s.day_of_week='Воскресенье' THEN 7
+                 END, s.time_start
+    ''')
+    schedule_items = [dict(row) for row in cursor.fetchall()]
+    
+    conn.close()
+    
+    return render_template('schedule.html', schedule=schedule_items)
+
+@app.route('/reviews')
+def reviews():
+    """Страница с отзывами"""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    
+    cursor.execute('''
+        SELECT id, author_name, category_id, rating, review_text, created_at
+        FROM reviews
+        ORDER BY created_at DESC
+    ''')
+    reviews_data = [dict(row) for row in cursor.fetchall()]
+    
+    conn.close()
+    
+    return render_template('reviews.html', reviews=reviews_data)
+
 @app.route('/admin')
 def admin():
     """Админ страница для просмотра заявок"""
@@ -214,6 +256,37 @@ def get_enrollments():
     conn.close()
     
     return jsonify(enrollments)
+
+@app.route('/api/add-review', methods=['POST'])
+def add_review():
+    """API endpoint для добавления отзыва"""
+    data = request.get_json()
+    
+    required_fields = ['author_name', 'rating', 'review_text']
+    if not all(field in data for field in required_fields):
+        return jsonify({'error': 'Missing required fields'}), 400
+    
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    
+    try:
+        cursor.execute('''
+            INSERT INTO reviews (author_name, category_id, rating, review_text)
+            VALUES (?, ?, ?, ?)
+        ''', (
+            data['author_name'],
+            data.get('category_id'),
+            data['rating'],
+            data['review_text']
+        ))
+        
+        conn.commit()
+        return jsonify({'success': True, 'message': 'Спасибо за отзыв!'}), 201
+    except Exception as e:
+        conn.rollback()
+        return jsonify({'error': str(e)}), 500
+    finally:
+        conn.close()
 
 if __name__ == '__main__':
     if not os.path.exists(DB_PATH):

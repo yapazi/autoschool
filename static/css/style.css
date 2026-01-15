@@ -6,14 +6,14 @@
 }
 
 :root {
-    --primary: #00d946;
-    --secondary: #00a030;
-    --accent: #1ede74;
-    --dark: #0a1a0a;
-    --darker: #050a05;
-    --light: #f0f5f0;
-    --glass: rgba(0, 217, 70, 0.08);
-    --glass-border: rgba(0, 217, 70, 0.15);
+    --primary: #3b82f6;
+    --secondary: #1e40af;
+    --accent: #60a5fa;
+    --dark: #0f172a;
+    --darker: #020617;
+    --light: #f1f5f9;
+    --glass: rgba(59, 130, 246, 0.08);
+    --glass-border: rgba(59, 130, 246, 0.15);
 }
 
 body {
@@ -22,9 +22,9 @@ body {
     overflow-x: hidden;
     min-height: 100vh;
     background-image: 
-        radial-gradient(circle at 10% 20%, rgba(0, 217, 70, 0.05) 0%, transparent 20%),
-        radial-gradient(circle at 90% 80%, rgba(0, 160, 48, 0.05) 0%, transparent 20%),
-        radial-gradient(circle at 50% 50%, rgba(30, 222, 116, 0.03) 0%, transparent 30%);
+        radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(30, 64, 175, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 50% 50%, rgba(96, 165, 250, 0.03) 0%, transparent 30%);
     background-attachment: fixed;
     position: relative;
 }
@@ -64,7 +64,7 @@ body::before {
     padding: 0 20px;
 }
 
-/* Header */
+
 header {
     padding: 20px 0;
     position: relative;
@@ -159,7 +159,7 @@ nav a:hover::after {
     box-shadow: 0 8px 20px rgba(0, 217, 255, 0.5);
 }
 
-/* Hero Section */
+
 .hero {
     padding: 80px 0 120px;
     position: relative;
@@ -268,7 +268,7 @@ nav a:hover::after {
 .slide-placeholder {
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(0, 217, 70, 0.2), rgba(0, 160, 48, 0.2));
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(30, 64, 175, 0.2));
     border: 2px solid var(--primary);
     border-radius: 20px;
     display: flex;
@@ -296,7 +296,7 @@ nav a:hover::after {
     transform: translateY(-50%);
     width: 50px;
     height: 50px;
-    background: rgba(0, 217, 70, 0.2);
+    background: rgba(59, 130, 246, 0.2);
     border: 2px solid var(--primary);
     color: var(--primary);
     border-radius: 50%;
@@ -310,7 +310,7 @@ nav a:hover::after {
 }
 
 .slider-btn:hover {
-    background: rgba(0, 217, 70, 0.4);
+    background: rgba(59, 130, 246, 0.4);
     transform: translateY(-50%) scale(1.1);
 }
 
@@ -336,10 +336,10 @@ nav a:hover::after {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: rgba(0, 217, 70, 0.3);
+    background: rgba(59, 130, 246, 0.3);
     cursor: pointer;
     transition: all 0.3s ease;
-    border: 2px solid rgba(0, 217, 70, 0.5);
+    border: 2px solid rgba(59, 130, 246, 0.5);
 }
 
 .dot.active {
@@ -348,7 +348,7 @@ nav a:hover::after {
 }
 
 .dot:hover {
-    background: rgba(0, 217, 70, 0.6);
+    background: rgba(59, 130, 246, 0.6);
 }
 
 .car-window {
@@ -362,7 +362,7 @@ nav a:hover::after {
     transform: translateX(-50%);
 }
 
-/* Categories Section */
+
 .categories {
     padding: 80px 0;
 }
@@ -426,7 +426,7 @@ nav a:hover::after {
     color: var(--accent);
 }
 
-/* CTA Section */
+
 .cta-section {
     padding: 100px 0;
     text-align: center;
@@ -468,7 +468,7 @@ nav a:hover::after {
 }
 
 .cta-button-secondary {
-    background: rgba(0, 217, 70, 0.1);
+    background: rgba(59, 130, 246, 0.1);
     border: 2px solid var(--primary);
     color: var(--primary);
     padding: 15px 40px;
@@ -480,13 +480,13 @@ nav a:hover::after {
 }
 
 .cta-button-secondary:hover {
-    background: rgba(0, 217, 70, 0.2);
+    background: rgba(59, 130, 246, 0.2);
     transform: translateY(-3px);
 }
 
 .action-button {
-    background: rgba(0, 217, 70, 0.1);
-    border: 1px solid rgba(0, 217, 70, 0.3);
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.3);
     color: var(--primary);
     padding: 12px 24px;
     border-radius: 50px;
@@ -496,7 +496,7 @@ nav a:hover::after {
 }
 
 .action-button:hover:not(:disabled) {
-    background: rgba(0, 217, 70, 0.2);
+    background: rgba(59, 130, 246, 0.2);
     transform: translateY(-3px);
 }
 
@@ -511,7 +511,7 @@ nav a:hover::after {
     border: none;
 }
 
-/* Footer */
+
 footer {
     padding: 60px 0 30px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -600,7 +600,7 @@ footer {
     font-size: 14px;
 }
 
-/* Floating emoji elements */
+
 .floating-emoji {
     position: fixed;
     z-index: 0;
@@ -860,7 +860,7 @@ footer {
 
 
 
-/* Responsive */
+
 @media (max-width: 1100px) {
     .hero-content {
         flex-direction: column;

@@ -1,15 +1,11 @@
 import sqlite3
 import os
-from pathlib import Path
-
 
 DB_PATH = os.path.join(os.path.dirname(__file__), 'auto_school.db')
 
 def init_db():
-    """Инициализирует БД с таблицами в 3-й нормальной форме"""
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
-    
     
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS categories (
@@ -21,7 +17,6 @@ def init_db():
     )
     ''')
     
-    
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS tickets (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -32,7 +27,6 @@ def init_db():
         FOREIGN KEY (category_id) REFERENCES categories(id)
     )
     ''')
-    
     
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS questions (
@@ -46,7 +40,6 @@ def init_db():
     )
     ''')
     
-    
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS options (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -58,7 +51,6 @@ def init_db():
         FOREIGN KEY (question_id) REFERENCES questions(id)
     )
     ''')
-    
     
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS user_results (
@@ -72,7 +64,6 @@ def init_db():
         FOREIGN KEY (ticket_id) REFERENCES tickets(id)
     )
     ''')
-    
     
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS enrollments (
@@ -115,7 +106,6 @@ def init_db():
     
     conn.commit()
     
-    
     cursor.execute('SELECT COUNT(*) FROM categories')
     if cursor.fetchone()[0] == 0:
         insert_sample_data(cursor, conn)
@@ -123,9 +113,6 @@ def init_db():
     conn.close()
 
 def insert_sample_data(cursor, conn):
-    """Вставляет примеры данных"""
-    
-    
     categories_data = [
         ('A', 'Мотоциклы с объемом двигателя более 125 см³', 25000),
         ('B', 'Легковые автомобили массой до 3.5 тонн', 35000),
@@ -139,10 +126,8 @@ def insert_sample_data(cursor, conn):
     )
     conn.commit()
     
-    
     cursor.execute("SELECT id FROM categories WHERE name = 'B'")
     category_b_id = cursor.fetchone()[0]
-    
     
     for i in range(1, 6):
         cursor.execute(
@@ -152,10 +137,8 @@ def insert_sample_data(cursor, conn):
     
     conn.commit()
     
-    
     cursor.execute("SELECT id FROM tickets WHERE ticket_number = 1")
     ticket_1_id = cursor.fetchone()[0]
-    
     
     cursor.execute(
         'INSERT INTO questions (ticket_id, question_text, explanation, question_order) VALUES (?, ?, ?, ?)',
@@ -184,7 +167,6 @@ def insert_sample_data(cursor, conn):
     
     conn.commit()
     
-    
     cursor.execute(
         'INSERT INTO questions (ticket_id, question_text, explanation, question_order) VALUES (?, ?, ?, ?)',
         (ticket_1_id,
@@ -210,7 +192,6 @@ def insert_sample_data(cursor, conn):
         )
     
     conn.commit()
-    
     
     cursor.execute(
         'INSERT INTO questions (ticket_id, question_text, explanation, question_order) VALUES (?, ?, ?, ?)',
@@ -239,7 +220,6 @@ def insert_sample_data(cursor, conn):
     
     conn.commit()
     
-    # Вставляем расписание
     schedule_data = [
         (category_b_id, 'Понедельник', '09:00', '11:00', 'Иван Петров', 'Класс 1'),
         (category_b_id, 'Среда', '15:00', '17:00', 'Мария Сидорова', 'Класс 2'),
@@ -254,7 +234,6 @@ def insert_sample_data(cursor, conn):
     
     conn.commit()
     
-    # Вставляем отзывы
     reviews_data = [
         ('Сергей Морозов', category_b_id, 5, 'Отличная школа! Хороший преподаватель, всё понятно объясняет. Спасибо за помощь в получении прав!'),
         ('Елена Волкова', category_b_id, 5, 'Очень рекомендую. Прошла все тесты с первой попытки. Преподаватель очень внимательный.'),
@@ -269,3 +248,6 @@ def insert_sample_data(cursor, conn):
         )
     
     conn.commit()
+
+if __name__ == '__main__':
+    init_db()
